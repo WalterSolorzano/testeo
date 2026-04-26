@@ -1,0 +1,118 @@
+{
+  "example.com": {
+    "success": 0,
+    "fail": 3,
+    "strategies": {
+      "ydl_primary": {
+        "ok": 0,
+        "fail": 1
+      },
+      "ydl_secondary": {
+        "ok": 0,
+        "fail": 1
+      },
+      "page_probe": {
+        "ok": 0,
+        "fail": 1
+      }
+    },
+    "last_error": "No se encontraron candidatos de stream",
+    "updated_at": 1776662901.2204456
+  },
+  "www.youtube.com": {
+    "success": 2,
+    "fail": 5,
+    "strategies": {
+      "ydl_primary": {
+        "ok": 2,
+        "fail": 0
+      },
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 5
+      }
+    },
+    "last_error": "ERROR: could not find firefox cookies database in 'C:\\\\Users\\\\--X\\\\AppData\\\\Roaming\\\\Mozilla\\\\Firefox\\\\Profiles', 'C:\\\\Users\\\\--X\\\\AppData\\\\Local\\\\Packages\\\\Mozilla.Firefox_n80bbvh6b1yt2\\\\LocalCache\\\\Roaming\\\\Mozilla\\\\Firefox\\\\Profiles'",
+    "updated_at": 1777004803.9124625
+  },
+  "stre4mpay.one": {
+    "success": 0,
+    "fail": 12,
+    "strategies": {
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 4
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 4
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 4
+      }
+    },
+    "updated_at": 1776994059.518049,
+    "last_error": "No se capturo stream valido en red"
+  },
+  "streamplay.to": {
+    "success": 0,
+    "fail": 6,
+    "strategies": {
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 2
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 2
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 2
+      }
+    },
+    "updated_at": 1776994121.5411947,
+    "last_error": "Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"http://streamplay.to/8fsuzs16d0ip?jwsource=cl\", waiting until \"domcontentloaded\"\n"
+  },
+  "elnovelerovariadito.com": {
+    "success": 0,
+    "fail": 3,
+    "strategies": {
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 1
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 1
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 1
+      }
+    },
+    "updated_at": 1777001947.0171623,
+    "last_error": "No se capturo stream valido en red"
+  },
+  "ok.ru": {
+    "success": 0,
+    "fail": 6,
+    "strategies": {
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 2
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 2
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 2
+      }
+    },
+    "updated_at": 1777001986.3354135,
+    "last_error": "No se capturo stream valido en red"
+  }
+}

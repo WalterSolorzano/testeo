@@ -1,0 +1,116 @@
+{
+  "paused": false,
+  "volume": 1.0,
+  "quality_mode": "alta",
+  "max_queue": 30,
+  "last_error": "",
+  "status_message": "Playlist show: lista | agregados 10 | fallidos 0",
+  "current": {
+    "id": "c2bbcfde-18b1-413d-962f-2f994b31058b",
+    "original_url": "https://www.youtube.com/watch?v=GTL51rQAT4E",
+    "direct_url": "https://rr3---sn-uxab05-hb56.googlevideo.com/videoplayback?expire=1777205025&ei=wartafbaF9Tkj-8P06KkyAM&ip=2803%3A2d60%3A1107%3A1989%3Ac843%3A6625%3Afa81%3A2e06&id=o-AGSFn_yK1lbYaNCaYLnkySzQU0HrUlIzDK36W-Md1TZ9&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777183425%2C&mh=zk&mm=31%2C29&mn=sn-uxab05-hb56%2Csn-hp57yns7&ms=au%2Crdu&mv=m&mvi=3&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1381250&bui=AUUZDGLrUHPn9U8r-RMBMJg2nbylVSqZ8qWTb4vjJalbm7OjMsoL9JiyOA300nC7HX_doZXGQRsZRJ-2&spc=jlWavX50eTmKOKMkGTq7Bt0lreGJPzJb-AGyjSwU18MEW0irJq0D5Ziw6CGnhdy9GNk&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2550.177&lmt=1772398428185703&mt=1777183027&fvip=3&fexp=51565116%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIhAOhBJ5mt14g9jBr0aZ2ZTgE8FPz99KDkGdLPqIXfECa0AiBnZ3PzhW9fz6k6js_r96-0bz0o93ao8y7jjyY9DTL7Aw%3D%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAOsjPToZ9IArws3mX0JGfegls6ii1Zn-gqAKdtNDZrPrAiEA6Vi5ywp31_bq0xlgMIRnid-d9llhlKtRqCcODkvT9TI%3D",
+    "title": "\u00bfMireya convence a la mam\u00e1 de Manuel de ver al joven?- Cap\u00edtulo 82 La Ni\u00f1a | Caracol Televisi\u00f3n",
+    "created_at": 1776816198.313517
+  },
+  "queue": [
+    {
+      "id": "2c95ed5b-9244-4c53-8991-4b7a20080c1e",
+      "original_url": "https://www.youtube.com/watch?v=CflM1nfvoCA",
+      "direct_url": "https://rr4---sn-5ualdns6.googlevideo.com/videoplayback?expire=1776837767&ei=JxDoaezkF7qy0_wPzO7t4Q0&ip=2803%3A2d60%3A1107%3A1989%3Ac927%3Ad3a8%3A8903%3A2e72&id=o-AB2iYhFTmkbazxi3U01ok_cxsgSemUKbKE_Ne2M4J_yC&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=428&met=1776816167%2C&mh=-H&mm=31%2C26&mn=sn-5ualdns6%2Csn-2o5ua5-5b&ms=au%2Conr&mv=m&mvi=4&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1707500&bui=AUUZDGJFSS-KdNhoRSEsFqe0MIRU5fTa58HwkkP7wIQgwiEvDTFQ8lWrAvLpi8KGw3flVZvrr1jeC3Gm&spc=jlWavYZR1NmqZQsY81v7PHa2Z0tEPvGXlvR-_WcTWW9ZmNj1DF3sU6sYTkLehVHV7rY&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2538.173&lmt=1772374460846546&mt=1776815652&fvip=4&fexp=51565116%2C51565682&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhAKbiuNAQpEKAEpizO6688KBycppVKQMNegOQNvA2MjTqAiEA-jrnyVoBIHD4oct-QMFg6CWak1mcupBiQHOatARXcSA%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgRroAn1cIbhn4OKVHuJuN9ORM31-YRMY3GRrolORiqMYCIQCGSAHWN0dRML2wUE6dcLwmMBx44G7A-QNyOBm03a1WAw%3D%3D",
+      "title": "La vida de Betty est\u00e1 en peligro y a punto de cambiar - Cap\u00edtulo 83 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1776816199.646843
+    },
+    {
+      "id": "faa45208-af8f-4aff-ac4a-2d7194f67595",
+      "original_url": "https://www.youtube.com/watch?v=njrxsaa_Zfk",
+      "direct_url": "https://rr2---sn-aj5ua5-5c.googlevideo.com/videoplayback?expire=1776837768&ei=KBDoacKmNMD2ut0Pisa3MA&ip=2803%3A2d60%3A1107%3A1989%3Ac927%3Ad3a8%3A8903%3A2e72&id=o-AGBHPnhbxky6E1er5qoC_To_EKJAUymMn06jsLE7wpLU&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=318&met=1776816168%2C&mh=Mf&mm=31%2C26&mn=sn-aj5ua5-5c%2Csn-5uaezn6l&ms=au%2Conr&mv=m&mvi=2&pl=51&rms=au%2Cau&pcm2=no&gcr=ni&initcwndbps=1740000&bui=AUUZDGIuRDHGGlJ4FpNbkYw07Ksbxw1g4Fo_tzFb3UXf3hrdTZHgv2SAcE68vovbfgwe7FEeDMteSqIc&spc=jlWavYkS9QAsszMCRVXxOXygF4zlFZMk6djD1uCe9gAO4S-i4kqpvw-l0VIH1HMVwF4&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=135157827&ratebypass=yes&dur=2549.806&lmt=1768195717858931&mt=1776815652&fvip=5&fexp=51565116%2C51565682&c=ANDROID&txp=5438534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhAIuHw1DgGyJSe6ncqxypu6OuzLZjhN0KS30szjdTdnhKAiEAhcjLmTyX9qDEh994v-8pKpNWxo16_m5KIx3BqbGnuAc%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIhAO43ymyPg5Ta2jmZZ_157taJHV_GjaioWdEsrlF45AHkAiBPGh_9TRhXSULJlxlKpZy-AxzoBHCBAsVYEnOlV8GAow%3D%3D",
+      "title": "Alias \u2018Segura\u2019 es capturada antes de atacar a Belky - Cap\u00edtulo 84 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1776816201.1286197
+    },
+    {
+      "id": "c8596a2d-c5ba-4dd1-a269-4bea6014bad6",
+      "original_url": "https://www.youtube.com/watch?v=JTMvcySBfpM",
+      "direct_url": "https://rr5---sn-5ualdnss.googlevideo.com/videoplayback?expire=1776837770&ei=KhDoacecJM7tut0PyJq68AE&ip=2803%3A2d60%3A1107%3A1989%3Ac927%3Ad3a8%3A8903%3A2e72&id=o-AEnG3xb5-8Ul3N-b0UoN0yN0wRuL_YYBkwTf0Afju6t1&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=391&met=1776816170%2C&mh=7n&mm=31%2C29&mn=sn-5ualdnss%2Csn-5uaezn67&ms=au%2Crdu&mv=m&mvi=5&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1740000&bui=AUUZDGIWwPr66aGq1_2DJsygTwP8JD5630HTj6rI51wPtTOa1AiIQapWT2p6RlwFk-E3XvnHBhq-_qBe&spc=jlWavd_UJqi8IxZk_uG171l4kcS25gjrWMuZ3hjGMh6zwB96z7JkbYNhMWX6NUD3QSc&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=114295871&ratebypass=yes&dur=2560.185&lmt=1772399460832018&mt=1776815652&fvip=2&fexp=51565116%2C51565682&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIhAPSMwywg3__tEQt3Z6YjIx5FWkuqzdjOf8xGc9cYGInTAiBm5EFhICBzx4izHW2f_8jMUwhEQDzXU5G_If-jl3NONw%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAIX7fyNHzmOazzFHtp4sUOMFn8wQabjLSAy3KKqQKoHWAiEAgleJvTbmsFX2ewaolOYkOk1ecl5FDuuWvO-GknSpHXI%3D",
+      "title": "Manuel se reencuentra con su mam\u00e1, \u00bfla recibe bien? - Cap\u00edtulo 85 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1776816202.8946843
+    },
+    {
+      "id": "794eba39-7e16-4d92-a790-d295b5582eaf",
+      "original_url": "https://www.youtube.com/watch?v=LYCLTHILzlg",
+      "direct_url": "https://rr3---sn-5ualdnzk.googlevideo.com/videoplayback?expire=1776837772&ei=LBDoaYv-A7-r0_wPqL688Q0&ip=2803%3A2d60%3A1107%3A1989%3Ac927%3Ad3a8%3A8903%3A2e72&id=o-AFh546nWToie0Tuz6PTHisRe6V3HxbDEIt-1WIC10Z1M&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=428&met=1776816172%2C&mh=_a&mm=31%2C29&mn=sn-5ualdnzk%2Csn-5uaezner&ms=au%2Crdu&mv=m&mvi=3&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1707500&bui=AUUZDGKYp_hwi4DlxegTR6a-lkrZvGhOhG6pI8bL82Sdrba4XUUH_TWq1yCOB0kjhgS_FnMPoYzbNYzF&spc=jlWavYu1-g8jpD_U_KboPD_K-1reuS1t_ZE1U4sPx3Ohfp8k8umIb01ujUvJm6Uw6PE&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=141739178&ratebypass=yes&dur=2550.047&lmt=1768179663324023&mt=1776815652&fvip=2&fexp=51565116%2C51565682&c=ANDROID&txp=5438534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIgLySJ5Sg5ILi41u74qdrSf1xF6Of6V5R9JcsxoM-R8EICIQD0hMlZzIqgyq9SJDaN3ao_NcVLj4fjUaRYUjSQeKBLlA%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAKHvkdn08wYiyqcZqVM4C66x0xCF_UmG7f0VdGKxPa6pAiEAz8I9hG3U2NJULaYfOIf7aMJfJ8uC9t6kNrs0nqU4Bu0%3D",
+      "title": "Belky protagoniza un documental de su vida - Cap\u00edtulo 86 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1776816204.3267984
+    },
+    {
+      "id": "f4107636-0e42-43df-99de-4dce9ebce7db",
+      "original_url": "https://www.youtube.com/watch?v=BehXHB-RVOo",
+      "direct_url": "https://rr5---sn-hp57ynsd.googlevideo.com/videoplayback?expire=1777026106&ei=2u_qac61F9vLy_sP-MCl0A8&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AOM9ow2nzYW02leGqcrIYQkQVdbFiL28GK3KbUJkDNsr&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004506%2C&mh=GU&mm=31%2C29&mn=sn-hp57ynsd%2Csn-5uaeznld&ms=au%2Crdu&mv=m&mvi=5&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1576250&bui=AUUZDGJ74w3uRft1k76jSTR5az-GNMjnftp8eo4tGz3cjdpQuL7AFYkFugZYCGyewG-H1RNuFfA-1kcE&spc=jlWavdAAQgjCWPrKlGFlAspZjL8GQ_5arpmYibonUNBOkYJhNVO2bU_z3XAuieYtzyo&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2590.139&lmt=1769992555403926&mt=1777003987&fvip=1&fexp=51565115%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhAOMy8feiDgo47icL6x-W_xyWjFnh8N0v3RGSntYxwOjAAiEA0uM67cAuKdT65l8CRWxysgsN8TS19ax_ajXHBCPxPJE%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgR6h2VHvg-sw0ngbxSgkDRAVs9ucIPggJdag0LHoP0n4CIQCxKjPwdDkN35zDGrUPLGhugSrZ4W8PxgNzLGycX_I_Lg%3D%3D",
+      "title": "Sale a la luz qu\u00e9 enfermedad tiene Belky - Cap\u00edtulo 77 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004542.1854239
+    },
+    {
+      "id": "745eb709-a861-45cc-bfb5-8ab57a57fb2b",
+      "original_url": "https://www.youtube.com/watch?v=qy-OYkOymXw",
+      "direct_url": "https://rr3---sn-uxab05-hb5k.googlevideo.com/videoplayback?expire=1777026107&ei=2-_qaaTpL9Ki0_wP6dPDmA4&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AIMfyuhwbjKP9pp_nm9eAEnS6UZPkO_bGMUx0XHj1orM&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004507%2C&mh=-I&mm=31%2C29&mn=sn-uxab05-hb5k%2Csn-5ualdnz7&ms=au%2Crdu&mv=m&mvi=3&pl=51&rms=au%2Cau&pcm2=no&gcr=ni&initcwndbps=1085000&bui=AUUZDGKFZRT3JLvPybPq0Oh8lTIKJquFbITfc1YV8n8p2tARINPPlLnV_M9sI3eXM5Jl3pklZZU-KZKf&spc=jlWavaEy_9wS-8sHgYJ9nw3IlLH8j6IgyCz07HYyTmEqdPAtsbNDak0y1bqNB24nPks&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2540.170&lmt=1772425978017494&mt=1777004225&fvip=2&fexp=51565116%2C51565682&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRAIgXFGTJN10KtZ4CbULtrjMPS5M8MwOYDLUPw4wKU0LS7kCIC12YyF4zwXdN-Wvc-Co2q9lavD19u-GdQWkDufwQ-WD&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAJ530rfkhKOwBvOid2jo2Nu8E530tXKNH0q_ymwxXURzAiEA3RH7LPHcNg3XrXsB6lZ-DdPX2810dqEo6bdD5vS5JCc%3D",
+      "title": "Herminio es se\u00f1alado como el que envenen\u00f3 a Belky - Cap\u00edtulo 78 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004543.566368
+    },
+    {
+      "id": "051b4609-b153-403a-8dca-9b4a05d378cf",
+      "original_url": "https://www.youtube.com/watch?v=fQgrEPsqj0Y",
+      "direct_url": "https://rr4---sn-hp57ynly.googlevideo.com/videoplayback?expire=1777026109&ei=3e_qaYrqDduw0_wPtOv26Qw&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AJTVbfhPTQ-mAXvc4pi0OU-SEwsWnz9ofVizKKPmAFlT&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004509%2C&mh=s5&mm=31%2C29&mn=sn-hp57ynly%2Csn-5uaeznze&ms=au%2Crdu&mv=m&mvi=4&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1567500&bui=AUUZDGJRTQaWhtIqGksMI1I6d-HGw5XA88_KE97NYZNKS4340jfwKjD1SgA2cge_4JXDVHabeS47u3P2&spc=jlWavVwLapfoIvRl_NZjO9S9Kg5CuFVRzFltIm2N-QpAt9J8Q-4WVKTKBYBS23YMZWM&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2534.156&lmt=1772399291605029&mt=1777004225&fvip=4&fexp=51565115%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRAIgM0SnpLK9anRMooiRdrQ-vdiGgzJ52ChPlV2cAq2Lm7UCIGSUo1XEaeIP519xW4sMoHNLpnSlztf-mBWaujApxezc&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRAIgQ7KvBxszqyaBY5_6mT7pGMYuIM4nx6u67OMyzLa6Jg0CICVpmnGXsA_wo842zsDaQKXjjIKm2vzpTmQn9Du1jSJW",
+      "title": "Manuel se infiltra en la casa de Herminio y lo enfrenta - Cap\u00edtulo 79 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004544.986916
+    },
+    {
+      "id": "f1192453-e515-479f-bbe0-582e4c72c468",
+      "original_url": "https://www.youtube.com/watch?v=MAcCdh-wFtI",
+      "direct_url": "https://rr4---sn-hp57ynee.googlevideo.com/videoplayback?expire=1777026110&ei=3u_qaafoH5OZ0_wPzqPGUQ&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AOrYmUeh2M3jBgm_iKwYe1qIVY3RlSrMJcUyOxndxzrK&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004510%2C&mh=V6&mm=31%2C29&mn=sn-hp57ynee%2Csn-5ualdnls&ms=au%2Crdu&mv=m&mvi=4&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1672500&bui=AUUZDGKdZKFpXq942awug7eh6u9qFP11o4iNSMkR7fCuIcEUaBeDvgz3eTVauObavpgly75Uoi5vUVcz&spc=jlWavbtB7zIiXRgvOpM8uS5sbiHREDr6rePfb51hGc5cV6-9DIZstDAeH-RjKkp4TjU&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2590.139&lmt=1769996907492369&mt=1777003987&fvip=2&fexp=51565116%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIhAJNztvoymszf1m7efLK3TJROBcC6P2-FFF56jgAO9lD9AiAnImwSLcmB0sqv_Uxl1Yhe97K3pFWn8oYu4lEONFp-gQ%3D%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgMmUhlRRR6fmJdEfPtdIUBvSUmL130HYRZWS05jvA7QoCIQD9mVVsyyTEaPbTW8IES-8VzvQI4d9SQx3TmmWfSBiVrQ%3D%3D",
+      "title": "Alfonso, en plena presentaci\u00f3n, renuncia a ser rector - Cap\u00edtulo 80 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004546.3050084
+    },
+    {
+      "id": "448dac13-51cd-4843-9338-45748b2b8b17",
+      "original_url": "https://www.youtube.com/watch?v=DSgEd72RINk",
+      "direct_url": "https://rr5---sn-hp57ynee.googlevideo.com/videoplayback?expire=1777026112&ei=4O_qae4NhYPL-w_K9dGgAQ&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-APNFkdHs9ScWtxRibXHRCxJLv4aSXOB3tMEHSnh_WjDK&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004512%2C&mh=fT&mm=31%2C29&mn=sn-hp57ynee%2Csn-5ualdnsy&ms=au%2Crdu&mv=m&mvi=5&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1567500&bui=AUUZDGJB8uAYQT9CWvkeUUo0yUqom1HOoWRwbB4v9qIgI95mq6LVHUiK9FUI-uwcc9_0ea-v1thJJ3mq&spc=jlWavTE6p4Ytu7Q__kWLMufW3wco96AMv9L0rYinzhF5Jlpn811jPzEyhOw0vNMoS_Y&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=131800965&ratebypass=yes&dur=2535.038&lmt=1768699861638038&mt=1777004225&fvip=4&fexp=51565115%2C51565681&c=ANDROID&txp=5438534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhAPYCScFRh64kOJ7AWfE0aWuNZp7WEp1S-dPKnwBaHjmLAiEApZUt4Lp7hDIk9uxW-7M_bsyWxdZhchANvdUHSQTetKQ%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhANBOFwvzzlv6aU0px7ja16H02Eap9I020nH1JjKNRwN-AiEAh7TpXkaTOEF3x2sOB2OmNVVDRoeLp1qrQ0vItnUWt_A%3D",
+      "title": "Herminio es detenido luego de secuestrar a una enfermera - Cap\u00edtulo 81 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004547.7764988
+    },
+    {
+      "id": "351b89eb-61bd-489d-a766-fb1b77a5f1e8",
+      "original_url": "https://www.youtube.com/watch?v=GTL51rQAT4E",
+      "direct_url": "https://rr2---sn-hp57kndr.googlevideo.com/videoplayback?expire=1777026113&ei=4e_qadqaEa_zut0PqPT06Qw&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-APt-ZofWVEaYT5RH4GoF2khrc7s6Awn1ZUKX0aCkkkgY&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004513%2C&mh=zk&mm=31%2C29&mn=sn-hp57kndr%2Csn-5ualdnss&ms=au%2Crdu&mv=m&mvi=2&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1582500&bui=AUUZDGLn3GC-AfJLjUeO3TboezTED70as1xG6xC7K-xmNS5l98_IF6jCm8laBOden0yiINQHvpizBmmm&spc=jlWavZWS1e9y8crYO8wASyug4MJ8EBn_VrTG4O-rohcihRISma3VYnH6-DPYYaMaLUA&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2550.177&lmt=1772398428185703&mt=1777004225&fvip=5&fexp=51565116%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIgP0icbZDgtL0gVlnwzTwH36RptLvKz0oANot4gguT2ksCIQD0q8rNFSHzOK50SOL68C-Nt1twl9ARYYxL6lsGkR6kzw%3D%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRAIgYQWy5J6cq6nVW1iSzlh6upQShh3j4QG5VDj-2E7wMqQCICaIe0uxnB-YgUBPEHRPrrgOkH8FlgFN5iX_RmjA1P5Z",
+      "title": "\u00bfMireya convence a la mam\u00e1 de Manuel de ver al joven?- Cap\u00edtulo 82 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004549.0822637
+    },
+    {
+      "id": "1d15c080-10ca-4474-a74d-c488ba344ae9",
+      "original_url": "https://www.youtube.com/watch?v=CflM1nfvoCA",
+      "direct_url": "https://rr3---sn-hp57kndd.googlevideo.com/videoplayback?expire=1777026114&ei=4u_qaeTrJ7rzy_sPnoLbqQE&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AM95lD_SlHmRGIyIBnD89R2qsKFpSqsjz9oDbzG0Lr9N&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=333&met=1777004514%2C&mh=-H&mm=31%2C29&mn=sn-hp57kndd%2Csn-5ualdns6&ms=au%2Crdu&mv=m&mvi=3&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1576250&bui=AUUZDGJ8eSn5KtxjRX66efdidOevkKXBGubB1IQuqoO3tPPvCxxhBvtNI2oD6pGWQspAy1DpKMMgy9zd&spc=jlWave46vcFuZMMCJfZyjjE3lKndPI99bYfDam2ztyKVsXOYcdmj9KpMP-pq6KYHaVQ&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&cnr=14&ratebypass=yes&dur=2538.173&lmt=1772374460846546&mt=1777003987&fvip=4&fexp=51565115%2C51565682&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Ccnr%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIhAPgbwZZcNJrEjj-gEVH-2ds5C4gUrQj4PK32Fhz-1NR6AiBp6C9_qY-ZB3cOaERa0gxbaGRGY64MbafbelEJQDuECw%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIgIlMUV_sdIS8PGSOjFP-mycb2vEMNh6ex7j_4t5pf81ECIQDLoIPtCIhz15QCjbbC8kXXTihOx1NfXcljNIbabM9V8g%3D%3D",
+      "title": "La vida de Betty est\u00e1 en peligro y a punto de cambiar - Cap\u00edtulo 83 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004550.4236243
+    },
+    {
+      "id": "7db35c1a-3862-4847-9dc2-57f18df3189e",
+      "original_url": "https://www.youtube.com/watch?v=njrxsaa_Zfk",
+      "direct_url": "https://rr3---sn-hp57yns7.googlevideo.com/videoplayback?expire=1777026116&ei=5O_qadarAYD9zLUP4a6WgA4&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-ACiLk3dIGgcMmLxrqR9ZIdR35QUd21ETHSdEhG-JSR_U&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004516%2C&mh=Mf&mm=31%2C29&mn=sn-hp57yns7%2Csn-aj5ua5-5c&ms=au%2Crdu&mv=m&mvi=3&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1672500&bui=AUUZDGJpyY1bm2Tta5PH4MNklH_Dg31_x9_zydor5biWhtDMK9F1x5zs-O7JZhT7ND3_dntdEo9olFHq&spc=jlWavfs1PtcCCnXjMjwQo0KoirmDviwNXuTBVcr4vC6s-30G5UCS4KDEfVs_vFXm_pU&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=135157827&ratebypass=yes&dur=2549.806&lmt=1768195717858931&mt=1777003987&fvip=2&fexp=51565116%2C51565682&c=ANDROID&txp=5438534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhAJnpdcazFSA-Japsx9qHCLnP6lvEF0d-b2kwMVDLm5rtAiEAkhezymIYE--8Uya8QvPNoyuyFJ-oP-wWNe0XQLizi6c%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRAIgeS1quGEtAI2UWXAoEF1Ulr08C8IAN10yxEg8JzN5FzICIGtiQZmXy8bbdr3eWsmnD-QPyxXpsK4caAZ2nDVak1lb",
+      "title": "Alias \u2018Segura\u2019 es capturada antes de atacar a Belky - Cap\u00edtulo 84 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004551.8312263
+    },
+    {
+      "id": "df55c3c2-3894-4382-b74f-d636f7190383",
+      "original_url": "https://www.youtube.com/watch?v=JTMvcySBfpM",
+      "direct_url": "https://rr2---sn-uxab05-hb5k.googlevideo.com/videoplayback?expire=1777026117&ei=5e_qacunF5DKy_sP7JnAiQY&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-APaDOWjl6Dh-NQ4xesayiAdAQDuIg3sR1NsEs1b7hBWh&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&met=1777004517%2C&mh=7n&mm=31%2C29&mn=sn-uxab05-hb5k%2Csn-5uaezn67&ms=au%2Crdu&mv=m&mvi=2&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1081250&bui=AUUZDGKGHEQyQM4pJ2AYFbHERr2PS7C7dO05VVSCm-7caz8Pa8CuEVX2c0UqlMGrkfPh9jzLYX91PHwR&spc=jlWavemkXgLvgRy6DzwVSVGTnZG_0g4ffjh4W9AOij94yFWesOx7vIvlDOjbpgqCnI8&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=114295871&ratebypass=yes&dur=2560.185&lmt=1772399460832018&mt=1777003987&fvip=2&fexp=51565116%2C51565681&c=ANDROID&txp=5319224&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRgIhANwoTS6__sBF-LYWlrofVNOXGuqM0fOvYg9xqwnNguYWAiEAtJeWrq3Hs9YB8HFEK096F3-umJ0e_5dfnN-RgaVGA1A%3D&lsparams=met%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRgIhAOMAeUfwIHlY-4OVX9u8k2BJvaWb16qOSDAj2VlHe-XmAiEAy0sVGhyKP9g_-lvqzwsn5FbdR-8WjUJ5zoLnVbltRbY%3D",
+      "title": "Manuel se reencuentra con su mam\u00e1, \u00bfla recibe bien? - Cap\u00edtulo 85 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004553.1525986
+    },
+    {
+      "id": "15ea0bc4-8923-41af-b931-d503f0953ff0",
+      "original_url": "https://www.youtube.com/watch?v=LYCLTHILzlg",
+      "direct_url": "https://rr5---sn-hp57ynl6.googlevideo.com/videoplayback?expire=1777026118&ei=5u_qafqzKayG0_wPldydkQ8&ip=2803%3A2d60%3A1107%3A1989%3A350f%3Ab016%3A90e6%3Afde9&id=o-AAKbo6VQ8HZBVwLnCZoWOTiqy0ysX2_E-Huw3_93sbDt&itag=18&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=544&met=1777004518%2C&mh=_a&mm=31%2C29&mn=sn-hp57ynl6%2Csn-5ualdnzk&ms=au%2Crdu&mv=m&mvi=5&pl=51&rms=au%2Cau&gcr=ni&initcwndbps=1582500&bui=AUUZDGLmxrGbbzl1hExqzZa05yOeQRXXjW7wtqhv1qM5Mxacs4NmWPQC3-p8gcpJT1hKwNFr0j4jsCvR&spc=jlWavQgxzOZaldOdSrRW7CenlnG7HEZdQ-3E3DcYeEoaUTaAINOsBkZw7o5HJwFLrPw&vprv=1&svpuc=1&mime=video%2Fmp4&rqh=1&gir=yes&clen=141739178&ratebypass=yes&dur=2550.047&lmt=1768179663324023&mt=1777004225&fvip=3&fexp=51565116%2C51565681&c=ANDROID&txp=5438534&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cgcr%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cratebypass%2Cdur%2Clmt&sig=AHEqNM4wRQIgEfHJd6uf1-fYNT9kKkm0xTVt_tmK8bgX5vOl1DwE6s4CIQDWOS22giXeG4eKCgPEuxFY-f5P-UHl-5-skmPdgEzbDA%3D%3D&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIhALPWGITernYqGhRf0Ca3SfYI3x3VEJQZ-bH2VdOB12xeAiAEWmJ_GwYJzzltShRnmkcpq1CyZhYDJFMJQMD8-wJrxg%3D%3D",
+      "title": "Belky protagoniza un documental de su vida - Cap\u00edtulo 86 La Ni\u00f1a | Caracol Televisi\u00f3n",
+      "created_at": 1777004554.4585567
+    }
+  ],
+  "saved_at": 1777183463.9933228
+}

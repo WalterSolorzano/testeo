@@ -1,0 +1,11 @@
+Flask>=3.0,<4.0
+mss>=9.0,<10.0
+Pillow>=10.0,<11.0
+python-telegram-bot>=21.0,<22.0
+yt-dlp>=2025.0.0
+customtkinter>=5.2,<6.0
+requests>=2.31,<3.0
+beautifulsoup4>=4.12,<5.0
+playwright>=1.52,<2.0
+qrcode[pil]>=7.4,<8.0
+soundcard>=0.4.2,<0.5
