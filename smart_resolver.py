@@ -211,7 +211,7 @@ def _is_video_candidate(url: str) -> bool:
 
 def _level1_ytdlp(url: str, timeout_sec: float) -> ResolveResult:
     start = time.perf_counter()
-    browser_attempts = ["chrome", "firefox"]
+    browser_attempts: list[str | None] = [None, "chrome", "firefox"]
     last_error = ""
 
     for browser in browser_attempts:
@@ -222,9 +222,10 @@ def _level1_ytdlp(url: str, timeout_sec: float) -> ResolveResult:
             "nocheckcertificate": True,
             "socket_timeout": timeout_sec,
             "user_agent": CHROME_UA,
-            "extractor_args": {"youtube": {"player_client": ["android"]}},
-            "cookiesfrombrowser": (browser,),
+            "extractor_args": {"youtube": {"player_client": ["web", "mweb"]}},
         }
+        if browser:
+            ydl_opts["cookiesfrombrowser"] = (browser,)
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=False)
@@ -401,15 +402,6 @@ def resolve_auto_smart(url: str, timeout_per_level: float = 15.0) -> ResolveResu
 
         if _is_known_ytdlp_domain(url):
             diagnostics["known_platform"] = True
-            fail = ResolveResult(
-                ok=False,
-                strategy="auto_smart",
-                error=f"Nivel 1 falló en plataforma conocida: {level1.error}",
-                elapsed_ms=int((time.perf_counter() - start) * 1000),
-                diagnostics=diagnostics,
-            )
-            fail.category, fail.action = classify_resolver_error(fail.error)
-            return fail
 
         level2 = _level2_requests_bs4(url, timeout_sec=timeout_per_level)
         diagnostics["level2"] = {

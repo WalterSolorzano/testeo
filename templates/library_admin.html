@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administrar Biblioteca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe3ea;
+      --shadow: 0 18px 40px rgba(31, 41, 55, .08);
+      --mint: #8be4c1;
+      --coral: #ff9f88;
+      --accent: #4f8cff;
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: linear-gradient(180deg, #fff, var(--bg)); font-family: 'Nunito', system-ui, sans-serif; color: var(--text); }
+    .app { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    .topbar { display:flex; justify-content:space-between; gap: 16px; align-items:center; padding: 18px 20px; border-radius: 24px; background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.7); box-shadow: var(--shadow); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 30px; }
+    .muted { color: var(--muted); }
+    .actions { display:flex; gap: 10px; flex-wrap: wrap; }
+    .btn, .chip {
+      border: 0; border-radius: 999px; padding: 12px 16px; font-family: inherit; font-weight: 800; cursor: pointer;
+    }
+    .btn { background: linear-gradient(135deg, var(--accent), #6dc7ff); color: #fff; }
+    .btn.secondary { background: #eef4ff; color: #2252c9; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .grid { margin-top: 18px; display: grid; gap: 16px; grid-template-columns: 360px minmax(0, 1fr); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: 18px; }
+    .field { display: grid; gap: 8px; margin-top: 12px; }
+    label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 900; }
+    input, select {
+      width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-family: inherit; background: #f8fbff; color: var(--text);
+    }
+    .row { display:flex; gap: 10px; flex-wrap: wrap; }
+    .series-list { display: grid; gap: 14px; }
+    .series-item { border: 1px solid var(--line); border-radius: 22px; padding: 16px; background: #fff; }
+    .series-head { display:flex; justify-content:space-between; gap: 10px; align-items: start; }
+    .series-title { font-size: 22px; font-weight: 900; }
+    .badge { display:inline-flex; align-items:center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; }
+    .badge.plan { background: #e9fff6; color: #11825b; }
+    .badge.live { background: #eef4ff; color: #2252c9; }
+    .episode-list { display: grid; gap: 10px; margin-top: 12px; }
+    .episode { display:flex; justify-content:space-between; gap: 12px; align-items:center; padding: 12px 14px; border-radius: 18px; background: #f8fbff; border: 1px solid var(--line); }
+    .episode small { color: var(--muted); display:block; margin-top: 4px; }
+    .divider { height: 1px; background: var(--line); margin: 14px 0; }
+    .mini { font-size: 13px; color: var(--muted); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .topbar { flex-direction: column; align-items: stretch; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <h1>Administrar Biblioteca</h1>
+        <p class="muted">Carpetas/series y episodios creados a mano. Todo queda en my_library.json.</p>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" href="/home">Volver a Home</a>
+        <a class="btn secondary" href="/watch">Ver TV actual</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Crear serie</h2>
+        <p class="mini">Agrega una carpeta/serie y marca si está en planificado.</p>
+        <div class="field">
+          <label for="seriesTitle">Título</label>
+          <input id="seriesTitle" type="text" placeholder="Ej. Mi serie favorita" />
+        </div>
+        <div class="field row" style="align-items:center; margin-top: 10px;">
+          <input id="plannedFlag" type="checkbox" style="width:auto; accent-color:#4f8cff;" />
+          <label for="plannedFlag" style="text-transform:none; letter-spacing:0; font-size:14px; font-weight:800; color:var(--text);">Marcar como por ver</label>
+        </div>
+        <div class="field">
+          <button class="btn" id="createSeriesBtn">Guardar serie</button>
+        </div>
+        <div class="divider"></div>
+        <div class="field">
+          <button class="btn secondary" id="reloadBtn">Recargar biblioteca</button>
+        </div>
+        <p class="mini" id="statusText" style="margin-top: 12px;">Listo.</p>
+      </section>
+
+      <section class="card">
+        <div class="row" style="justify-content: space-between; align-items:center;">
+          <div>
+            <h2>Series</h2>
+            <p class="mini">Usa cada bloque para editar o borrar. Dentro de cada serie agregas episodios.</p>
+          </div>
+          <span class="chip" id="countChip">0 series</span>
+        </div>
+        <div class="divider"></div>
+        <div class="series-list" id="seriesList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const state = { series: [] };
+    const el = {
+      seriesList: document.getElementById('seriesList'),
+      statusText: document.getElementById('statusText'),
+      seriesTitle: document.getElementById('seriesTitle'),
+      plannedFlag: document.getElementById('plannedFlag'),
+      createSeriesBtn: document.getElementById('createSeriesBtn'),
+      reloadBtn: document.getElementById('reloadBtn'),
+      countChip: document.getElementById('countChip'),
+    };
+
+    function setStatus(text, error = false) {
+      el.statusText.textContent = text;
+      el.statusText.style.color = error ? '#d94848' : '#2e7d5b';
+    }
+
+    function episodesOf(series) {
+      return Array.isArray(series.episodes) ? series.episodes : [];
+    }
+
+    async function api(url, method, body) {
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Error desconocido');
+      }
+      return data;
+    }
+
+    async function loadLibrary() {
+      const res = await fetch('/api/library/state', { cache: 'no-store' });
+      const data = await res.json();
+      if (!data.ok) throw new Error('No se pudo leer la biblioteca');
+      state.series = Array.isArray(data.state.series) ? data.state.series : [];
+      render();
+    }
+
+    function render() {
+      el.countChip.textContent = `${state.series.length} series`;
+      el.seriesList.innerHTML = '';
+      if (!state.series.length) {
+        el.seriesList.innerHTML = '<div class="mini">No hay series creadas todavía.</div>';
+        return;
+      }
+      state.series.forEach(series => {
+        const container = document.createElement('div');
+        container.className = 'series-item';
+        container.innerHTML = `
+          <div class="series-head">
+            <div>
+              <div class="badge ${series.planned ? 'plan' : 'live'}">${series.planned ? 'Por ver' : 'Biblioteca'}</div>
+              <div class="series-title">${series.title || 'Serie'}</div>
+              <div class="mini">${episodesOf(series).length} episodio${episodesOf(series).length === 1 ? '' : 's'}</div>
+            </div>
+            <div class="row">
+              <button class="btn secondary" data-action="toggle">${series.planned ? 'Quitar plan' : 'Marcar plan'}</button>
+              <button class="btn danger" data-action="delete">Borrar</button>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="field row">
+            <input type="text" data-field="episodeTitle" placeholder="Título del episodio" style="flex:1; min-width:180px;" />
+            <select data-field="sourceType" style="width:150px;">
+              <option value="file">Archivo MP4</option>
+              <option value="youtube">YouTube</option>
+            </select>
+            <input type="text" data-field="sourceValue" placeholder="Ruta MP4 o link de YouTube" style="flex:2; min-width:220px;" />
+            <button class="btn" data-action="addEpisode">Agregar episodio</button>
+          </div>
+          <div class="episode-list" data-episodes></div>
+        `;
+
+        const episodeList = container.querySelector('[data-episodes]');
+        const episodeTitle = container.querySelector('[data-field="episodeTitle"]');
+        const sourceType = container.querySelector('[data-field="sourceType"]');
+        const sourceValue = container.querySelector('[data-field="sourceValue"]');
+        const addEpisodeBtn = container.querySelector('[data-action="addEpisode"]');
+        const deleteBtn = container.querySelector('[data-action="delete"]');
+        const toggleBtn = container.querySelector('[data-action="toggle"]');
+
+        episodesOf(series).forEach(episode => {
+          const ep = document.createElement('div');
+          ep.className = 'episode';
+          ep.innerHTML = `
+            <div>
+              <div class="value">${episode.title || 'Episodio'}</div>
+              <small>${episode.source_type === 'file' ? 'MP4 local' : 'YouTube'} · ${episode.source_value || ''}</small>
+            </div>
+            <button class="btn danger">Borrar</button>
+          `;
+          ep.querySelector('button').addEventListener('click', async () => {
+            try {
+              await api(`/api/library/episodes/${episode.id}`, 'DELETE');
+              setStatus('Episodio eliminado.');
+              await loadLibrary();
+            } catch (error) {
+              setStatus(error.message, true);
+            }
+          });
+          episodeList.appendChild(ep);
+        });
+
+        addEpisodeBtn.addEventListener('click', async () => {
+          try {
+            await api(`/api/library/series/${series.id}/episodes`, 'POST', {
+              title: episodeTitle.value.trim(),
+              source_type: sourceType.value,
+              source_value: sourceValue.value.trim(),
+            });
+            episodeTitle.value = '';
+            sourceValue.value = '';
+            setStatus('Episodio agregado.');
+            await loadLibrary();
+          } catch (error) {
+            setStatus(error.message, true);
+          }
+        });
+
+        deleteBtn.addEventListener('click', async () => {
+          if (!confirm(`Borrar ${series.title}?`)) return;
+          try {
+            await api(`/api/library/series/${series.id}`, 'DELETE');
+            setStatus('Serie eliminada.');
+            await loadLibrary();
+          } catch (error) {
+            setStatus(error.message, true);
+          }
+        });
+
+        toggleBtn.addEventListener('click', async () => {
+          try {
+            await api(`/api/library/series/${series.id}`, 'PATCH', { planned: !series.planned });
+            setStatus('Serie actualizada.');
+            await loadLibrary();
+          } catch (error) {
+            setStatus(error.message, true);
+          }
+        });
+
+        el.seriesList.appendChild(container);
+      });
+    }
+
+    el.createSeriesBtn.addEventListener('click', async () => {
+      try {
+        await api('/api/library/series', 'POST', {
+          title: el.seriesTitle.value.trim(),
+          planned: el.plannedFlag.checked,
+        });
+        el.seriesTitle.value = '';
+        el.plannedFlag.checked = false;
+        setStatus('Serie creada.');
+        await loadLibrary();
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+
+    el.reloadBtn.addEventListener('click', async () => {
+      try {
+        await loadLibrary();
+        setStatus('Biblioteca recargada.');
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+    });
+
+    loadLibrary().catch(error => setStatus(error.message, true));
+  </script>
+</body>
+</html>

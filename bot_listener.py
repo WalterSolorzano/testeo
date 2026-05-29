@@ -8,6 +8,7 @@ from pathlib import Path
 
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+import telegram
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -262,6 +263,11 @@ def main() -> None:
             app = build_listener_app(token, allowed_chat_id)
             app.run_polling(close_loop=True)
             break
+        except telegram.error.Conflict as exc:
+            # This means another bot instance is using the same token (webhook/polling conflict).
+            print("Listener abortado: conflicto de getUpdates (otro proceso usa este bot token).")
+            print("Asegurate de que no haya otra instancia del bot ejecutandose y reintenta.")
+            raise SystemExit(1)
         except Exception as exc:
             print(f"Listener fallo: {exc}. Reintentando en 3s...")
             time.sleep(3)

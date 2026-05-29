@@ -20,8 +20,8 @@
     "updated_at": 1776662901.2204456
   },
   "www.youtube.com": {
-    "success": 2,
-    "fail": 5,
+    "success": 87,
+    "fail": 44,
     "strategies": {
       "ydl_primary": {
         "ok": 2,
@@ -29,11 +29,23 @@
       },
       "level1_yt_dlp": {
         "ok": 0,
-        "fail": 5
+        "fail": 25
+      },
+      "level1_yt_dlp_None": {
+        "ok": 85,
+        "fail": 0
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 11
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 8
       }
     },
-    "last_error": "ERROR: could not find firefox cookies database in 'C:\\\\Users\\\\--X\\\\AppData\\\\Roaming\\\\Mozilla\\\\Firefox\\\\Profiles', 'C:\\\\Users\\\\--X\\\\AppData\\\\Local\\\\Packages\\\\Mozilla.Firefox_n80bbvh6b1yt2\\\\LocalCache\\\\Roaming\\\\Mozilla\\\\Firefox\\\\Profiles'",
-    "updated_at": 1777004803.9124625
+    "last_error": "No se capturo stream valido en red",
+    "updated_at": 1777944288.6252544
   },
   "stre4mpay.one": {
     "success": 0,
@@ -114,5 +126,37 @@
     },
     "updated_at": 1777001986.3354135,
     "last_error": "No se capturo stream valido en red"
+  },
+  "ww9.cuevana3.to": {
+    "success": 0,
+    "fail": 27,
+    "strategies": {
+      "level1_yt_dlp": {
+        "ok": 0,
+        "fail": 9
+      },
+      "level2_requests_bs4": {
+        "ok": 0,
+        "fail": 9
+      },
+      "level3_playwright": {
+        "ok": 0,
+        "fail": 9
+      }
+    },
+    "updated_at": 1779940473.8439534,
+    "last_error": "No se capturo stream valido en red"
+  },
+  "m.ok.ru": {
+    "success": 5,
+    "fail": 0,
+    "strategies": {
+      "level1_yt_dlp_None": {
+        "ok": 5,
+        "fail": 0
+      }
+    },
+    "updated_at": 1780029357.2598894,
+    "last_error": ""
   }
 }

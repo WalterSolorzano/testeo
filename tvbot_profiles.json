@@ -1,0 +1,26 @@
+{
+  "selected_profile_id": "user-1",
+  "profiles": [
+    {
+      "id": "user-1",
+      "name": "Usuario 1",
+      "emoji": "⭐",
+      "accent": "primary",
+      "home_section": "dashboard"
+    },
+    {
+      "id": "user-2",
+      "name": "Usuario 2",
+      "emoji": "🎬",
+      "accent": "accent",
+      "home_section": "library"
+    },
+    {
+      "id": "user-3",
+      "name": "Invitado",
+      "emoji": "🕹️",
+      "accent": "success",
+      "home_section": "player"
+    }
+  ]
+}

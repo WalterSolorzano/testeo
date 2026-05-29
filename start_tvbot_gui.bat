@@ -11,12 +11,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if exist "dist\TVBotStudio.exe" (
-  start "" "dist\TVBotStudio.exe"
-  exit /b 0
-)
-
-pythonw tvbot_gui.py
+python tvbot_gui.py
 if errorlevel 1 (
   echo No se pudo abrir la interfaz grafica.
   pause

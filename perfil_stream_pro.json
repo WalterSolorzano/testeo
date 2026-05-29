@@ -1,0 +1,116 @@
+{
+  "original_url": "http://hdfull.cv/",
+  "stream_detected": null,
+  "possible_streams": [],
+  "requests": [
+    {
+      "url": "http://hdfull.cv/",
+      "method": "GET",
+      "headers": {
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "url": "https://hdfull.cv/",
+      "method": "GET",
+      "headers": {
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "url": "https://hdfull.cv/",
+      "method": "GET",
+      "headers": {
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+      }
+    },
+    {
+      "url": "https://hdfull.cv/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=9f6474584c67296d",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"147.0.7727.138\", \"Not.A/Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"147.0.7727.138\"",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hdfull.cv/?__cf_chl_rt_tk=ijNOf8THU2HcJws6x5VRU86iMZyrLR5OvNXvtrJ1M8c-1777865716-1.0.1.1-1yKvLY67P3VikpfinK0oPLncNFpavj0MZGRv.qG6A9A",
+        "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-bitness": "\"64\"",
+        "sec-ch-ua-model": "\"\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-arch": "\"x86\"",
+        "sec-ch-ua-full-version": "\"147.0.7727.138\"",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "sec-ch-ua-platform-version": "\"19.0.0\""
+      }
+    },
+    {
+      "url": "blob:https://hdfull.cv/f575878f-d7a3-4682-942e-8521e5ef04f4",
+      "method": "GET",
+      "headers": {
+        "accept": "*/*"
+      }
+    },
+    {
+      "url": "https://challenges.cloudflare.com/turnstile/v0/g/fe6331af5207/api.js?onload=kwkA1&render=explicit",
+      "method": "GET",
+      "headers": {
+        "origin": "https://hdfull.cv",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "url": "https://hdfull.cv/cdn-cgi/challenge-platform/h/g/flow/ov1/1623772163:1777864103:4KQc6ya7JY58gLAycK3xN9coQeeF8m_nz_JyPadHGD8/9f6474584c67296d/L3XRu5OpUFD2TaLY6BORSAz49b3a6ojRF9riM3be8uM-1777865716-1.2.1.1-aPrg6aDvuX.pAMAODOHHmNT6oF6EdTHrElnw_tavrmqKez04whU668b5sFZmIwU0",
+      "method": "POST",
+      "headers": {
+        "sec-ch-ua-full-version-list": "\"Google Chrome\";v=\"147.0.7727.138\", \"Not.A/Brand\";v=\"8.0.0.0\", \"Chromium\";v=\"147.0.7727.138\"",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://hdfull.cv/",
+        "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-bitness": "\"64\"",
+        "cf-chl-ra": "0",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-model": "\"\"",
+        "sec-ch-ua-arch": "\"x86\"",
+        "sec-ch-ua-full-version": "\"147.0.7727.138\"",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "content-type": "text/plain;charset=UTF-8",
+        "cf-chl": "L3XRu5OpUFD2TaLY6BORSAz49b3a6ojRF9riM3be8uM-1777865716-1.2.1.1-aPrg6aDvuX.pAMAODOHHmNT6oF6EdTHrElnw_tavrmqKez04whU668b5sFZmIwU0",
+        "sec-ch-ua-platform-version": "\"19.0.0\""
+      }
+    },
+    {
+      "url": "blob:https://hdfull.cv/1df486a5-5829-4ac9-8ae1-b6b534fafa55",
+      "method": "GET",
+      "headers": {
+        "accept": "*/*"
+      }
+    },
+    {
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/ov2/av0/rch/0rth6/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto",
+      "method": "GET",
+      "headers": {
+        "upgrade-insecure-requests": "1",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      }
+    },
+    {
+      "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/cmg/1",
+      "method": "GET",
+      "headers": {
+        "sec-ch-ua-platform": "\"Windows\"",
+        "referer": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/f/ov2/av0/rch/0rth6/0x4AAAAAAADnPIDROrmt1Wwj/light/fbE/new/normal?lang=auto",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+        "sec-ch-ua": "\"Google Chrome\";v=\"147\", \"Not.A/Brand\";v=\"8\", \"Chromium\";v=\"147\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    }
+  ]
+}

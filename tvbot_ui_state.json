@@ -1,0 +1,9 @@
+{
+  "section": "dashboard",
+  "volume": 100,
+  "quality": "auto",
+  "mirror_mode": "MJPEG",
+  "mirror_monitor": "1",
+  "mirror_fps": 15,
+  "mirror_quality": 65
+}

@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblioteca Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --panel: rgba(255,255,255,.9);
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe3ea;
+      --shadow: 0 18px 50px rgba(31, 41, 55, .08);
+      --mint: #7fd8be;
+      --coral: #ff9b85;
+      --sun: #ffd166;
+      --blue: #8ec5ff;
+      --pink: #ffb7d5;
+      --accent: #4f8cff;
+      --accent-dark: #386fe2;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at top left, #ffffff 0, #eef3f8 38%, var(--bg) 100%); color: var(--text); font-family: 'Nunito', system-ui, sans-serif; }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(143, 197, 255, .24) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: .45;
+      pointer-events: none;
+    }
+    .app { position: relative; max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .header {
+      display: flex; justify-content: space-between; gap: 16px; align-items: center;
+      padding: 18px 20px; background: var(--panel); border: 1px solid rgba(255,255,255,.7);
+      border-radius: 28px; box-shadow: var(--shadow); backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; gap: 14px; align-items: center; }
+    .brand-mark {
+      width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--mint), var(--blue)); color: white; font-size: 28px;
+      box-shadow: 0 14px 34px rgba(127, 216, 190, .28);
+    }
+    .brand-mark svg { width: 30px; height: 30px; fill: white; }
+    .brand h1 { margin: 0; font-size: 28px; line-height: 1; }
+    .brand p { margin: 4px 0 0; color: var(--muted); }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip, .btn {
+      border: 0; border-radius: 999px; padding: 12px 16px; font-family: inherit; font-weight: 800;
+      cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease, background .2s ease;
+    }
+    .chip { background: #eef4ff; color: var(--accent-dark); }
+    .btn { background: linear-gradient(135deg, var(--accent), #6dc7ff); color: white; box-shadow: 0 12px 28px rgba(79, 140, 255, .26); }
+    .btn.secondary { background: #f1f5f9; color: var(--text); box-shadow: none; }
+    .btn.big { padding: 16px 26px; font-size: 18px; }
+    .btn:hover, .chip:hover, .room-card:hover, .series-card:hover, .episode-card:hover { transform: translateY(-3px) scale(1.01); }
+    button:focus-visible, .chip:focus-visible, .room-card:focus-visible, .series-card:focus-visible, .episode-card:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 4px solid #ff8d24;
+      outline-offset: 3px;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 5px rgba(255, 141, 36, .18), 0 18px 48px rgba(79, 140, 255, .18);
+    }
+    .fade-view { opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .24s ease, transform .24s ease; }
+    .fade-view.is-active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .hero { margin-top: 18px; padding: 28px 24px; border-radius: 30px; background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.78)); border: 1px solid rgba(255,255,255,.75); box-shadow: var(--shadow); }
+    .greeting { font-size: clamp(32px, 5vw, 58px); font-weight: 900; line-height: 1.05; margin: 0; letter-spacing: -.03em; }
+    .greeting span { display: inline-block; animation: pop .45s ease both; }
+    .subtle { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+    .rooms { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .room-card, .series-card, .episode-card, .banner, .drawer, .section-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow);
+    }
+    .room-card, .series-card, .episode-card { overflow: hidden; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .room-card { padding: 20px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; }
+    .room-card.active { border-color: var(--accent); box-shadow: 0 18px 48px rgba(79, 140, 255, .18); }
+    .room-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .room-badge { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; font-size: 26px; }
+    .r1 { background: #e7fff5; }
+    .r2 { background: #fff3e8; }
+    .r3 { background: #ecf2ff; }
+    .room-title { margin: 16px 0 6px; font-size: 24px; font-weight: 900; }
+    .room-meta { color: var(--muted); min-height: 44px; }
+    .room-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
+    .label { font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .value { font-weight: 800; }
+    .main-grid { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+    .banner { padding: 22px; border-top: 10px solid var(--mint); }
+    .banner.hidden { display: none; }
+    .banner-title { font-size: 28px; margin: 0; font-weight: 900; }
+    .banner-sub { color: var(--muted); margin: 8px 0 0; }
+    .grid-title { margin: 0 0 14px; font-size: 22px; font-weight: 900; }
+    .series-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+    .series-card { padding: 16px; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; }
+    .series-badge { display: inline-flex; align-self: flex-start; gap: 6px; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 900; }
+    .series-badge.plan { background: #e6fff5; color: #11825b; }
+    .series-badge.live { background: #eef4ff; color: #2252c9; }
+    .series-title { font-size: 22px; font-weight: 900; margin: 14px 0 6px; }
+    .series-info { color: var(--muted); font-size: 14px; }
+    .sidebar { display: grid; gap: 16px; }
+    .section-card { padding: 18px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .pill { padding: 8px 12px; border-radius: 999px; background: #f5f7fa; color: var(--muted); font-weight: 800; }
+    .drawer { padding: 18px; display: none; }
+    .drawer.open { display: block; }
+    .drawer-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .drawer-title { margin: 0; font-size: 22px; font-weight: 900; }
+    .episode-list { display: grid; gap: 10px; }
+    .episode-card { padding: 14px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .episode-card small { color: var(--muted); display: block; margin-top: 4px; }
+    .player-shell { position: sticky; top: 16px; padding: 18px; }
+    .player-video-wrap { position: relative; border-radius: 24px; overflow: hidden; background: #0f172a; }
+    video { width: 100%; max-height: 62vh; display: block; background: #000; object-fit: contain; }
+    .player-overlay {
+      position: absolute; inset: 0; display: grid; place-items: center; color: white; text-align: center;
+      background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.55)); pointer-events: none; padding: 24px;
+    }
+    .player-overlay.hidden { display: none; }
+    .player-title { font-size: 26px; font-weight: 900; margin: 0; }
+    .player-meta { margin-top: 8px; color: rgba(255,255,255,.84); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .progress { margin-top: 12px; display: flex; align-items: center; gap: 10px; }
+    .progress input { width: 100%; }
+    .muted { color: var(--muted); }
+    .modal { position: fixed; inset: 0; background: rgba(13,18,28,.36); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal.open { display: flex; }
+    .modal-card { width: min(920px, 100%); max-height: 88vh; overflow: auto; padding: 18px; background: rgba(255,255,255,.96); border-radius: 28px; box-shadow: 0 28px 88px rgba(0,0,0,.2); }
+    .modal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .modal-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .mini { font-size: 13px; color: var(--muted); }
+    @keyframes pop {
+      0% { opacity: 0; transform: translateY(14px) scale(.88); }
+      60% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 980px) {
+      .rooms, .main-grid, .modal-grid { grid-template-columns: 1fr; }
+      .player-shell { position: static; }
+      .header { flex-direction: column; align-items: stretch; }
+      .top-actions { justify-content: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header fade-view is-active" id="headerView">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" role="img" aria-label="Biblioteca personal logo"><path d="M8 5.5 17 12 8 18.5z"></path></svg></div>
+        <div>
+          <h1>Biblioteca Personal</h1>
+          <p>Series y películas manuales para la red local</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip" id="openAdminBtn">Administrar</button>
+        <a class="btn secondary" href="/watch">Base TV / Sala 1</a>
+      </div>
+    </header>
+
+    <section class="hero fade-view is-active" id="heroView">
+      <h2 class="greeting" id="greeting">¡Hola! ¿Qué vamos a ver hoy?</h2>
+      <p class="subtle">Primero selecciona una sala desde esta base, luego abre una serie y usa PLAY para continuar. La Sala 1 sigue viviendo en /watch como TV fija.</p>
+      <div class="rooms" id="rooms"></div>
+    </section>
+
+    <section class="main-grid fade-view is-active" id="mainView">
+      <div>
+        <div class="banner hidden" id="continueBanner">
+          <div class="label">Continuemos</div>
+          <h3 class="banner-title" id="continueTitle">-</h3>
+          <p class="banner-sub" id="continueMeta">-</p>
+          <div class="controls">
+            <button class="btn big" id="continuePlayBtn">PLAY</button>
+            <button class="btn secondary" id="continueSelectBtn">Cambiar episodio</button>
+          </div>
+        </div>
+
+        <div style="height: 18px"></div>
+        <div class="section-card">
+          <div class="section-head">
+            <h3 class="grid-title">Planificado</h3>
+            <span class="pill" id="plannedCount">0 series</span>
+          </div>
+          <div class="series-grid" id="plannedGrid"></div>
+        </div>
+
+        <div style="height: 18px"></div>
+        <div class="section-card">
+          <div class="section-head">
+            <h3 class="grid-title">Mi Biblioteca</h3>
+            <span class="pill" id="libraryCount">0 series</span>
+          </div>
+          <div class="series-grid" id="libraryGrid"></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="section-card player-shell">
+          <div class="section-head">
+            <h3 class="grid-title">Reproductor</h3>
+            <span class="pill" id="roomStatePill">Sala 1</span>
+          </div>
+          <div class="player-video-wrap">
+            <video id="player" controls playsinline preload="metadata"></video>
+            <div class="player-overlay" id="playerOverlay">
+              <div>
+                <p class="player-title" id="playerOverlayTitle">Selecciona una serie</p>
+                <div class="player-meta" id="playerOverlayMeta">Luego pulsa PLAY para entrar en pantalla completa.</div>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn" id="fullscreenBtn">Pantalla completa</button>
+            <button class="btn secondary" id="pauseSaveBtn">Guardar minuto</button>
+          </div>
+          <div class="progress">
+            <span class="mini" id="currentTimeLabel">00:00:00</span>
+            <input type="range" id="seekBar" min="0" max="100" value="0" />
+          </div>
+          <p class="mini" id="playerStatus">Listo para reproducir.</p>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h3 class="grid-title">Sala activa</h3>
+            <span class="pill" id="activeRoomTag">Sala 1</span>
+          </div>
+          <div class="muted" id="activeRoomSummary">Sin progreso guardado.</div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <div class="modal" id="seriesModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-actions">
+        <div>
+          <div class="label">Serie</div>
+          <h3 class="drawer-title" id="modalSeriesTitle">-</h3>
+        </div>
+        <button class="btn secondary" id="closeModalBtn">Cerrar</button>
+      </div>
+      <p class="muted" id="modalSeriesMeta">-</p>
+      <div style="height: 10px"></div>
+      <div class="modal-grid">
+        <div>
+          <div class="label">Episodios</div>
+          <div class="episode-list" id="episodeList"></div>
+        </div>
+        <div>
+          <div class="label">Acciones</div>
+          <div class="drawer open" id="drawerActions">
+            <p class="mini">Selecciona el episodio que quieres reproducir en la sala activa.</p>
+            <div class="controls">
+              <button class="btn" id="playSelectedBtn">PLAY</button>
+              <button class="btn secondary" id="selectFirstBtn">Primero</button>
+            </div>
+            <div style="height: 12px"></div>
+            <div class="mini" id="drawerHint">Sin episodio seleccionado.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const roomDefs = {
+      room1: { label: 'Sala 1', device: 'TV', emoji: 'TV' },
+      room2: { label: 'Sala 2', device: 'Cel', emoji: 'CEL' },
+      room3: { label: 'Sala 3', device: 'PC', emoji: 'PC' },
+    };
+
+    const state = {
+      library: [],
+      rooms: {},
+      selectedRoom: 'room1',
+      selectedSeries: null,
+      selectedEpisode: null,
+      selectedEpisodeResume: 0,
+      currentStreamUrl: '',
+      heartbeatTimer: null,
+      visible: true,
+      playing: false,
+    };
+
+    const els = {
+      rooms: document.getElementById('rooms'),
+      plannedGrid: document.getElementById('plannedGrid'),
+      libraryGrid: document.getElementById('libraryGrid'),
+      plannedCount: document.getElementById('plannedCount'),
+      libraryCount: document.getElementById('libraryCount'),
+      continueBanner: document.getElementById('continueBanner'),
+      continueTitle: document.getElementById('continueTitle'),
+      continueMeta: document.getElementById('continueMeta'),
+      continuePlayBtn: document.getElementById('continuePlayBtn'),
+      continueSelectBtn: document.getElementById('continueSelectBtn'),
+      roomStatePill: document.getElementById('roomStatePill'),
+      activeRoomTag: document.getElementById('activeRoomTag'),
+      activeRoomSummary: document.getElementById('activeRoomSummary'),
+      player: document.getElementById('player'),
+      playerOverlay: document.getElementById('playerOverlay'),
+      playerOverlayTitle: document.getElementById('playerOverlayTitle'),
+      playerOverlayMeta: document.getElementById('playerOverlayMeta'),
+      playerStatus: document.getElementById('playerStatus'),
+      currentTimeLabel: document.getElementById('currentTimeLabel'),
+      seekBar: document.getElementById('seekBar'),
+      fullscreenBtn: document.getElementById('fullscreenBtn'),
+      pauseSaveBtn: document.getElementById('pauseSaveBtn'),
+      modal: document.getElementById('seriesModal'),
+      modalSeriesTitle: document.getElementById('modalSeriesTitle'),
+      modalSeriesMeta: document.getElementById('modalSeriesMeta'),
+      episodeList: document.getElementById('episodeList'),
+      drawerHint: document.getElementById('drawerHint'),
+      playSelectedBtn: document.getElementById('playSelectedBtn'),
+      selectFirstBtn: document.getElementById('selectFirstBtn'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      greeting: document.getElementById('greeting'),
+      openAdminBtn: document.getElementById('openAdminBtn'),
+    };
+
+    function formatTime(seconds) {
+      const total = Math.max(0, Math.floor(Number(seconds) || 0));
+      const h = String(Math.floor(total / 3600)).padStart(2, '0');
+      const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+      const s = String(total % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function animateGreeting(text) {
+      els.greeting.innerHTML = '';
+      [...text].forEach((char, index) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.style.animationDelay = `${index * 0.035}s`;
+        els.greeting.appendChild(span);
+      });
+    }
+
+    function roomProgress(room) {
+      if (!room || !room.series_title) return 'Sin progreso guardado.';
+      return `${room.series_title} - ${room.episode_title || 'Episodio'} en ${formatTime(room.current_time || 0)}`;
+    }
+
+    function seriesEpisodes(series) {
+      return Array.isArray(series.episodes) ? series.episodes : [];
+    }
+
+    function isVisibleElement(element) {
+      if (!element || element.disabled) return false;
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility !== 'hidden';
+    }
+
+    function spatialTargets(scopeRoot = document) {
+      const selector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]';
+      return [...scopeRoot.querySelectorAll(selector)].filter(isVisibleElement);
+    }
+
+    function centerPoint(element) {
+      const rect = element.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, rect };
+    }
+
+    function nearestSpatialTarget(current, direction) {
+      const scope = els.modal.classList.contains('open') ? els.modal : document;
+      const candidates = spatialTargets(scope).filter(element => element !== current);
+      if (!current || !isVisibleElement(current)) return candidates[0] || null;
+
+      const origin = centerPoint(current);
+      let best = null;
+      let bestScore = Infinity;
+
+      candidates.forEach(candidate => {
+        const point = centerPoint(candidate);
+        const dx = point.x - origin.x;
+        const dy = point.y - origin.y;
+        const inDirection = direction === 'up' ? point.rect.bottom <= origin.rect.top
+          : direction === 'down' ? point.rect.top >= origin.rect.bottom
+          : direction === 'left' ? point.rect.right <= origin.rect.left
+          : point.rect.left >= origin.rect.right;
+        if (!inDirection) return;
+
+        const primaryDistance = direction === 'up' || direction === 'down' ? Math.abs(dy) : Math.abs(dx);
+        const secondaryDistance = direction === 'up' || direction === 'down' ? Math.abs(dx) : Math.abs(dy);
+        const score = primaryDistance + (secondaryDistance * 0.6);
+        if (score < bestScore) {
+          bestScore = score;
+          best = candidate;
+        }
+      });
+
+      return best || candidates[0] || null;
+    }
+
+    function focusPreferredTarget() {
+      const roomCard = document.querySelector('.room-card.active') || document.querySelector('.room-card');
+      if (roomCard && isVisibleElement(roomCard)) {
+        roomCard.focus();
+      }
+    }
+
+    function handleSpatialKeydown(event) {
+      const key = event.key;
+      const active = document.activeElement;
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(key)) return;
+      if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) return;
+      if (active && active.isContentEditable) return;
+
+      if (key === 'Enter') {
+        if (active && typeof active.click === 'function') {
+          event.preventDefault();
+          active.click();
+        }
+        return;
+      }
+
+      const next = nearestSpatialTarget(active, key.replace('Arrow', '').toLowerCase());
+      if (next) {
+        event.preventDefault();
+        next.focus();
+      }
+    }
+
+    function pickRoom(roomId) {
+      state.selectedRoom = roomId;
+      const room = state.rooms[roomId] || {};
+      els.roomStatePill.textContent = `${room.label || roomId}`;
+      els.activeRoomTag.textContent = `${room.label || roomId}`;
+      els.activeRoomSummary.textContent = roomProgress(room);
+      renderRooms();
+      renderContinueBanner();
+    }
+
+    function renderRooms() {
+      els.rooms.innerHTML = '';
+      Object.entries(roomDefs).forEach(([roomId, meta]) => {
+        const room = state.rooms[roomId] || {};
+        const card = document.createElement('div');
+        card.className = `room-card ${state.selectedRoom === roomId ? 'active' : ''}`;
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${meta.label}. ${roomProgress(room)}`);
+        card.innerHTML = `
+          <div class="room-top">
+            <div>
+              <div class="label">${meta.device}</div>
+              <div class="room-title">${meta.label}</div>
+            </div>
+            <div class="room-badge ${roomId === 'room1' ? 'r1' : roomId === 'room2' ? 'r2' : 'r3'}">${meta.emoji}</div>
+          </div>
+          <div class="room-meta">${roomProgress(room)}</div>
+          <div class="room-foot">
+            <span class="label">Estado</span>
+            <span class="value">${room.series_title ? 'Listo' : 'Vacío'}</span>
+          </div>
+        `;
+        card.addEventListener('click', async () => {
+          await fetch(`/api/library/rooms/${roomId}/select`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ series_id: room.series_id || '' })
+          });
+          pickRoom(roomId);
+          await refreshState();
+        });
+        els.rooms.appendChild(card);
+      });
+    }
+
+    function renderSeriesGrid(grid, items, plannedOnly) {
+      grid.innerHTML = '';
+      items.forEach(series => {
+        const episodes = seriesEpisodes(series);
+        const card = document.createElement('div');
+        card.className = 'series-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${series.title || 'Serie'} con ${episodes.length} episodios`);
+        card.innerHTML = `
+          <span class="series-badge ${series.planned ? 'plan' : 'live'}">${series.planned ? 'Por ver' : 'Biblioteca'}</span>
+          <div>
+            <div class="series-title">${series.title || 'Serie'}</div>
+            <div class="series-info">${episodes.length} episodio${episodes.length === 1 ? '' : 's'} · Sala activa ${roomDefs[state.selectedRoom]?.label || 'Sala 1'}</div>
+          </div>
+          <div class="controls">
+            <button class="btn secondary" data-action="open">Abrir</button>
+            <button class="btn" data-action="play">Ver ahora</button>
+          </div>
+        `;
+        card.querySelector('[data-action="open"]').addEventListener('click', event => {
+          event.stopPropagation();
+          openSeries(series);
+        });
+        card.querySelector('[data-action="play"]').addEventListener('click', async event => {
+          event.stopPropagation();
+          const firstEpisode = episodes[0] || null;
+          if (firstEpisode) {
+            await playEpisode(series, firstEpisode, state.rooms[state.selectedRoom]?.current_time || 0);
+          }
+        });
+        card.addEventListener('click', () => openSeries(series));
+        grid.appendChild(card);
+      });
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'series-card';
+        empty.innerHTML = `<div class="series-title">Sin contenido</div><div class="series-info">Agrega series desde /admin.</div>`;
+        grid.appendChild(empty);
+      }
+    }
+
+    function renderContinueBanner() {
+      const room = state.rooms[state.selectedRoom] || {};
+      if (!room.series_id || !room.episode_id) {
+        els.continueBanner.classList.add('hidden');
+        return;
+      }
+      els.continueBanner.classList.remove('hidden');
+      els.continueTitle.textContent = `${room.series_title || 'Serie'} - ${room.episode_title || 'Episodio'}`;
+      els.continueMeta.textContent = `Sala ${room.label || state.selectedRoom} | Minuto ${formatTime(room.current_time || 0)}`;
+    }
+
+    function openSeries(series) {
+      state.selectedSeries = series;
+      state.selectedEpisode = seriesEpisodes(series)[0] || null;
+      state.selectedEpisodeResume = 0;
+      els.modalSeriesTitle.textContent = series.title || 'Serie';
+      els.modalSeriesMeta.textContent = `${seriesEpisodes(series).length} episodio${seriesEpisodes(series).length === 1 ? '' : 's'}${series.planned ? ' · marcada como Por ver' : ''}`;
+      els.drawerHint.textContent = state.selectedEpisode ? `Seleccionado: ${state.selectedEpisode.title}` : 'Sin episodio seleccionado.';
+      els.episodeList.innerHTML = '';
+      seriesEpisodes(series).forEach((episode, index) => {
+        const item = document.createElement('div');
+        item.className = 'episode-card';
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', `Episodio ${episode.title || index + 1}`);
+        item.innerHTML = `
+          <div>
+            <div class="value">${episode.title || `Episodio ${index + 1}`}</div>
+            <small>${episode.source_type === 'file' ? 'Archivo local MP4' : 'YouTube manual'}</small>
+          </div>
+          <button class="btn secondary">Elegir</button>
+        `;
+        item.addEventListener('click', () => {
+          state.selectedEpisode = episode;
+          els.drawerHint.textContent = `Seleccionado: ${episode.title || 'Episodio'}`;
+        });
+        els.episodeList.appendChild(item);
+      });
+      els.modal.classList.add('open');
+    }
+
+    async function playEpisode(series, episode, resumeTime) {
+      if (!series || !episode) return;
+      const roomId = state.selectedRoom;
+      const res = await fetch(`/api/library/rooms/${roomId}/play`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          series_id: series.id,
+          episode_id: episode.id,
+          resume_time: Number(resumeTime || 0),
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        els.playerStatus.textContent = data.error || 'No se pudo reproducir.';
+        return;
+      }
+
+      state.currentStreamUrl = data.stream_url;
+      state.playing = true;
+      els.playerOverlay.classList.add('hidden');
+      els.playerStatus.textContent = `Reproduciendo ${episode.title || 'episodio'} en ${roomDefs[roomId].label}`;
+      els.player.src = data.stream_url;
+      els.player.load();
+      await new Promise(resolve => {
+        const onMeta = () => {
+          els.player.removeEventListener('loadedmetadata', onMeta);
+          try { els.player.currentTime = Number(data.resume_time || 0); } catch (error) {}
+          resolve();
+        };
+        els.player.addEventListener('loadedmetadata', onMeta);
+      });
+      try { await els.player.play(); } catch (error) {}
+      try { await els.player.requestFullscreen(); } catch (error) {}
+      startHeartbeat();
+      await refreshState();
+    }
+
+    function saveCurrentMinute() {
+      const room = state.rooms[state.selectedRoom] || {};
+      if (!room.series_id || !room.episode_id) return;
+      sendProgress(els.player.currentTime || room.current_time || 0, true);
+    }
+
+    async function sendProgress(currentTime, force = false) {
+      const room = state.rooms[state.selectedRoom] || {};
+      if (!room.series_id || !room.episode_id) return;
+      if (!state.visible && !force) return;
+      const payload = {
+        series_id: room.series_id,
+        series_title: room.series_title,
+        episode_id: room.episode_id,
+        episode_title: room.episode_title,
+        current_time: Number(currentTime || 0),
+        duration: Number(els.player.duration || room.duration || 0),
+      };
+      if (force && navigator.sendBeacon) {
+        navigator.sendBeacon('/api/library/rooms/' + state.selectedRoom + '/progress', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+        return;
+      }
+      await fetch('/api/library/rooms/' + state.selectedRoom + '/progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function startHeartbeat() {
+      stopHeartbeat();
+      state.heartbeatTimer = setInterval(() => {
+        if (state.visible) sendProgress(els.player.currentTime || 0).catch(() => {});
+      }, 10000);
+    }
+
+    function stopHeartbeat() {
+      if (state.heartbeatTimer) clearInterval(state.heartbeatTimer);
+      state.heartbeatTimer = null;
+    }
+
+    function setOverlayFromRoom() {
+      const room = state.rooms[state.selectedRoom] || {};
+      if (room.series_title && room.episode_title) {
+        els.playerOverlayTitle.textContent = `Continuar: ${room.series_title}`;
+        els.playerOverlayMeta.textContent = `${room.episode_title} · ${formatTime(room.current_time || 0)}`;
+      } else {
+        els.playerOverlayTitle.textContent = 'Selecciona una serie';
+        els.playerOverlayMeta.textContent = 'Luego pulsa PLAY para entrar en pantalla completa.';
+      }
+    }
+
+    async function refreshState() {
+      const res = await fetch('/api/library/state', { cache: 'no-store' });
+      const data = await res.json();
+      if (!data.ok) return;
+      const payload = data.state || {};
+      state.library = Array.isArray(payload.series) ? payload.series : [];
+      state.rooms = payload.rooms || {};
+      state.selectedRoom = payload.selected_room || state.selectedRoom;
+
+      const planned = state.library.filter(series => series.planned);
+      els.plannedCount.textContent = `${planned.length} series`;
+      els.libraryCount.textContent = `${state.library.length} series`;
+      renderRooms();
+      renderSeriesGrid(els.plannedGrid, planned, true);
+      renderSeriesGrid(els.libraryGrid, state.library, false);
+      renderContinueBanner();
+      setOverlayFromRoom();
+      const room = state.rooms[state.selectedRoom] || {};
+      els.activeRoomTag.textContent = room.label || roomDefs[state.selectedRoom].label;
+      els.roomStatePill.textContent = room.label || roomDefs[state.selectedRoom].label;
+      els.activeRoomSummary.textContent = roomProgress(room);
+    }
+
+    function updateSeekUi() {
+      const duration = Number(els.player.duration || 0);
+      const current = Number(els.player.currentTime || 0);
+      els.currentTimeLabel.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+      els.seekBar.max = String(Math.max(1, Math.floor(duration || 1)));
+      els.seekBar.value = String(Math.floor(current || 0));
+    }
+
+    function wirePlayer() {
+      els.player.addEventListener('timeupdate', () => {
+        updateSeekUi();
+      });
+      els.player.addEventListener('pause', () => {
+        sendProgress(els.player.currentTime || 0, true).catch(() => {});
+      });
+      els.player.addEventListener('ended', () => {
+        sendProgress(els.player.currentTime || 0, true).catch(() => {});
+      });
+      els.player.addEventListener('loadedmetadata', updateSeekUi);
+      els.seekBar.addEventListener('input', () => {
+        const value = Number(els.seekBar.value || 0);
+        try { els.player.currentTime = value; } catch (error) {}
+      });
+      els.fullscreenBtn.addEventListener('click', async () => {
+        try { await els.player.requestFullscreen(); } catch (error) {}
+      });
+      els.pauseSaveBtn.addEventListener('click', () => {
+        saveCurrentMinute();
+      });
+    }
+
+    function wireModal() {
+      els.closeModalBtn.addEventListener('click', () => {
+        els.modal.classList.remove('open');
+      });
+      els.modal.addEventListener('click', event => {
+        if (event.target === els.modal) els.modal.classList.remove('open');
+      });
+      els.playSelectedBtn.addEventListener('click', () => {
+        if (state.selectedSeries && state.selectedEpisode) {
+          playEpisode(state.selectedSeries, state.selectedEpisode, state.rooms[state.selectedRoom]?.current_time || 0);
+        }
+      });
+      els.selectFirstBtn.addEventListener('click', () => {
+        if (state.selectedSeries) {
+          state.selectedEpisode = seriesEpisodes(state.selectedSeries)[0] || null;
+          els.drawerHint.textContent = state.selectedEpisode ? `Seleccionado: ${state.selectedEpisode.title}` : 'Sin episodio seleccionado.';
+        }
+      });
+    }
+
+    function wireRoomsAndButtons() {
+      els.continuePlayBtn.addEventListener('click', () => {
+        const room = state.rooms[state.selectedRoom] || {};
+        const series = state.library.find(item => String(item.id) === String(room.series_id));
+        const episode = series ? seriesEpisodes(series).find(item => String(item.id) === String(room.episode_id)) : null;
+        if (series && episode) {
+          playEpisode(series, episode, room.current_time || 0);
+        }
+      });
+      els.continueSelectBtn.addEventListener('click', () => {
+        const room = state.rooms[state.selectedRoom] || {};
+        const series = state.library.find(item => String(item.id) === String(room.series_id));
+        if (series) openSeries(series);
+      });
+      document.getElementById('openAdminBtn').addEventListener('click', () => {
+        window.location.href = '/admin';
+      });
+    }
+
+    function handleVisibility() {
+      state.visible = document.visibilityState === 'visible';
+      if (!state.visible) {
+        sendProgress(els.player.currentTime || 0, true).catch(() => {});
+      }
+    }
+
+    async function autoRestoreSelectedRoom() {
+      const res = await fetch('/api/library/state', { cache: 'no-store' });
+      const data = await res.json();
+      const payload = data.state || {};
+      const roomId = payload.selected_room || 'room1';
+      pickRoom(roomId);
+    }
+
+    animateGreeting('¡Hola! ¿Qué vamos a ver hoy?');
+    wirePlayer();
+    wireModal();
+    wireRoomsAndButtons();
+    document.addEventListener('keydown', handleSpatialKeydown, true);
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('beforeunload', () => {
+      saveCurrentMinute();
+    });
+    refreshState().then(() => autoRestoreSelectedRoom()).then(() => {
+      setOverlayFromRoom();
+      renderRooms();
+      renderContinueBanner();
+      if (document.activeElement === document.body) {
+        focusPreferredTarget();
+      }
+    });
+    setInterval(() => refreshState().catch(() => {}), 8000);
+
+    window.playLibraryEpisode = function(seriesId, episodeId) {
+      const series = state.library.find(item => String(item.id) === String(seriesId));
+      if (!series) return;
+      const episode = seriesEpisodes(series).find(item => String(item.id) === String(episodeId));
+      if (!episode) return;
+      playEpisode(series, episode, state.rooms[state.selectedRoom]?.current_time || 0);
+      els.modal.classList.remove('open');
+    };
+  </script>
+</body>
+</html>

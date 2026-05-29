@@ -81,9 +81,28 @@ Nota: al iniciar, el launcher limpia automaticamente procesos huertanos antiguos
 ### Inicio con ventana grafica (sin consola)
 
 1. Ejecuta `start_tvbot_gui.bat`.
-2. La GUI usa `CustomTkinter` con sidebar y secciones separadas: `Dashboard`, `Mirroring`, `Reproductor y Cola`, `Configuración`.
-3. La navegación evita pantalla sobrecargada y permite scroll en secciones largas.
-4. El panel de `Configuración` concentra lo avanzado: `.env`, updates, import/export y logs.
+2. La GUI arranca con una pantalla animada de saludo, te pide elegir un usuario y te deja decidir si el servidor debe encenderse al entrar.
+3. La ventana principal usa `CustomTkinter` con sidebar y secciones separadas: `Dashboard`, `Mirroring`, `Reproductor`, `Biblioteca` y `Configuración`.
+4. Cada usuario guarda su propia base visual local en `tvbot_ui_state_<usuario>.json` y su selección en `tvbot_profiles.json`.
+5. El panel de `Configuración` concentra lo avanzado: `.env`, updates, import/export y logs.
+
+### Nuevo panel web de administracion
+
+El proyecto también expone un panel web moderno para usarlo desde la red local sin mezclar control y consumo:
+
+1. Abre `http://IP_DE_TU_PC:8081/admin` para el panel admin.
+2. Usa `http://IP_DE_TU_PC:8081/home` como vista de consumo separada para la biblioteca.
+3. Usa `http://IP_DE_TU_PC:8081/watch` como salida TV fija.
+4. El panel admin agrupa `Dashboard`, `Mirroring`, `Biblioteca` y `Configuración` en una sola interfaz dinámica, y la administración de biblioteca ya vive dentro de ese mismo panel.
+5. La estética evita el negro puro y usa un fondo oscuro suave para cansar menos la vista.
+6. La ruta heredada `http://IP_DE_TU_PC:8081/admin_library` queda como alias para entrar directo a la sección de biblioteca dentro del panel central.
+
+Novedades de la UI local:
+
+- El inicio muestra un saludo animado y un selector de usuario.
+- La base para encender o apagar el servidor aparece al inicio y también en cada usuario dentro de la ventana principal.
+- El dashboard local se centra en acciones rápidas: series/películas, reproducción, programación y cambio de usuario.
+- La selección de usuario modifica la base visual local sin tocar la lógica del servidor o la biblioteca.
 
 Novedades recientes en GUI:
 
@@ -164,6 +183,31 @@ API nueva:
 - `POST /api/control/import_config` (localhost)
 - `POST /api/control/update/check` (localhost)
 - `POST /api/control/update/apply` (localhost)
+
+### Biblioteca personal (nuevo)
+
+Se agregó un módulo adicional y aislado para ver series/películas en la misma LAN sin logins ni PINes.
+
+- `GET /home` -> pantalla principal con salas, continuidad y reproductor HTML5.
+- `GET /` -> redirige a la pantalla principal de la biblioteca.
+- `GET /admin_library` -> alias heredado que redirige a `/admin?section=library`.
+- `GET /api/library/state` -> estado completo de la biblioteca.
+- `POST /api/library/series` -> crear serie.
+- `POST /api/library/series/<series_id>/episodes` -> agregar episodio.
+- `POST /api/library/rooms/<room_id>/play` -> reproducir y guardar progreso de la sala.
+- `POST /api/library/rooms/<room_id>/progress` -> heartbeat de progreso.
+- `GET /library/stream/<episode_id>` -> salida de reproducción para episodio local o YouTube resuelto.
+
+Estado nuevo:
+
+- `my_library.json`
+
+Notas:
+
+- Las tres salas quedan fijas como `Sala 1`, `Sala 2` y `Sala 3`.
+- `Sala 1` sigue siendo la base TV fija en `/watch`.
+- El progreso de cada sala se guarda de forma independiente.
+- La vista principal usa CSS/JS embebidos y no recarga al cambiar de sala o sección.
 
 ### Comandos de Telegram
 

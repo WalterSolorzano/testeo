@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "series": [
+    {
+      "id": "94620522-e0db-4d5a-87bc-e7cc7e445f3f",
+      "title": "Peliculas",
+      "planned": false,
+      "created_at": 1777873691.4255335,
+      "updated_at": 1777873691.4255338,
+      "episodes": []
+    }
+  ],
+  "rooms": {
+    "room1": {
+      "id": "room1",
+      "label": "Sala 1",
+      "device": "TV",
+      "series_id": "7d05a7c9-f3f5-4730-b767-a82cfa532f7f",
+      "series_title": "Peliculas",
+      "episode_id": "",
+      "episode_title": "",
+      "current_time": 0.0,
+      "duration": 0.0,
+      "updated_at": 1779940490.6525888,
+      "last_played_at": 0.0
+    },
+    "room2": {
+      "id": "room2",
+      "label": "Sala 2",
+      "device": "Cel",
+      "series_id": "",
+      "series_title": "",
+      "episode_id": "",
+      "episode_title": "",
+      "current_time": 0.0,
+      "duration": 0.0,
+      "updated_at": 1777946554.8355744,
+      "last_played_at": 0.0
+    },
+    "room3": {
+      "id": "room3",
+      "label": "Sala 3",
+      "device": "PC",
+      "series_id": "",
+      "series_title": "",
+      "episode_id": "",
+      "episode_title": "",
+      "current_time": 0.0,
+      "duration": 0.0,
+      "updated_at": 1777956090.301713,
+      "last_played_at": 0.0
+    }
+  },
+  "selected_room": "room1",
+  "last_updated_at": 1779940503.7625313
+}
